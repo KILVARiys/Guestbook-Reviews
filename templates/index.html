@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Гостевая книга</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Добро пожаловать!</h1>
+    
+    <p>Текущая дата: {{ current_date }}</p>
+    <form method="POST" action="">
+
+        <label for='author'>Имя</label>
+        <input type="text" id="author" name="author" required>
+        <br>
+
+        <label for="text">Отзыв</label>
+        <textarea id="text" name="text" required></textarea>
+        <br>
+        
+        <div class="form-group">
+            <label>Оценка:</label>
+            <div class="rating">
+                <input type="radio" name="rating" value="5" id="star5"><label for="star5">★</label>
+                <input type="radio" name="rating" value="4" id="star4"><label for="star4">★</label>
+                <input type="radio" name="rating" value="3" id="star3"><label for="star3">★</label>
+                <input type="radio" name="rating" value="2" id="star2"><label for="star2">★</label>
+                <input type="radio" name="rating" value="1" id="star1" checked><label for="star1">★</label>
+            </div>
+        
+        <br>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <h2>Отзывы других людей</h2>
+    {% for review in reviews %}
+        <div class="review">
+            <strong>{{ review.author }}</strong> 
+            <span>{{ review.created_at.strftime('%d.%m.%Y') }}</span>
+            <div>Оценка: {{ review.rating }}★</div>
+            <p>{{ review.text }}</p>
+        </div>
+    {% endfor %}
+    <!-- Пагинация -->
+    {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="/?page={{ page-1 }}">←</a>
+            {% endif %}
+            
+            {% for p in range(1, total_pages+1) %}
+                {% if p == page %}
+                    <strong>{{ p }}</strong>
+                {% else %}
+                    <a href="/?page={{ p }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page < total_pages %}
+                <a href="/?page={{ page+1 }}">→</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

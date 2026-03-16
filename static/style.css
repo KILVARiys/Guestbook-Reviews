@@ -1,0 +1,63 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Прячем сами радио-кнопки */
+.rating input {
+    display: none;
+}
+
+/* Настраиваем звезды (лейблы) */
+.rating label {
+    font-size: 30px;        /* Размер звезд */
+    color: #ddd;            /* Цвет пустой звезды (серый) */
+    cursor: pointer;        /* Курор-указатель */
+    display: inline-block;
+}
+
+/*  Закрашиваем звезды при наведении */
+.rating label:hover,
+.rating label:hover ~ label {
+    color: #ffd700;        
+}
+
+/*  Закрашиваем выбранные звезды */
+.rating input:checked ~ label {
+    color: #ffd700;        
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;  /* Разворачиваем порядок */
+    justify-content: flex-end;    /* Прижимаем к правому краю */
+    gap: 5px;
+}
